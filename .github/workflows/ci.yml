@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Load and build gem
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+      - name: Load the library
+        run: bundle exec ruby -ractive_support -rgarage/strategy/cor -e 'puts Garage::Strategy::Cor::VERSION'
+      - name: Build the gem
+        run: bundle exec rake build
